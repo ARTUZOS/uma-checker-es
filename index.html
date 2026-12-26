@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Planificador de entrenamiento de Umamusume en español: habilidades, Support Cards y cálculo de SP.">
+<title>UMA Checker ES · Planificador de entrenamiento</title>
+<link rel="preconnect" href="https://media.gametora.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="marca"><span class="marca-sello">UMA</span><div><strong>UMA CHECKER <i>ES</i></strong><small>TRAINING PLANNER · GLOBAL / JP</small></div></div><div class="header-meta"><span class="estado-online"><b></b> Guardado local</span><span class="version">FAN TOOL</span></div></header>
+<nav id="pest" aria-label="Planes de entrenamiento"></nav>
+<details open><summary>Configuración del entrenamiento</summary><div class="f">
+<select id="uma"></select><select id="estilo"></select><select id="dist"></select><select id="sup"></select><select id="giro"></select><select id="curso"></select><select id="estacion"></select><select id="clima"></select><select id="estado"></select>
+<label><input type="checkbox" id="listo"> Fast Learner (−10 %)</label></div></details>
+<details><summary>Support Cards (hasta 6)</summary><div id="cartas"></div></details>
+<details><summary>Selección automática por cuerpos (バ身)</summary><p>Pega una habilidad por línea con su ganancia medida en UMA Tools: <code>nombre, 1.25</code>. Sustituye los factores de esa lista.</p><textarea id="bm" rows="5" style="width:100%"></textarea><div class="f"><input id="tope" type="number" placeholder="SP máximos"><button id="auto">Elegir</button></div></details>
+<details><summary>Extras: buscador de eventos</summary><input id="qe" type="search" placeholder="Evento o habilidad (3 letras mín.)"><div id="eventos"></div></details>
+<div id="tot"></div>
+<div class="f"><input id="q" type="search" placeholder="Buscar habilidad"><select id="ver"></select><button id="cf">Copiar factores</button><button id="ct">Copiar adquiridas</button><button id="comp">Copiar código para compartir</button><button id="exp">Exportar JSON</button><label>Importar <input type="file" id="imp" accept=".json"></label><input id="cod" placeholder="Pega aquí un código y pulsa Intro"></div>
+<div id="lista"></div>
+<details><summary>Cómo se usa</summary><p>Toca el botón de estado de una habilidad: Factor (azul) → Evento (borde claro) → No obtener. Elige el nivel de pista (0 a 5) y, si quieres, un Tier. Las habilidades incompatibles con estilo, distancia, superficie o giro se excluyen del total. Las heredadas únicas admiten 6. Cada pestaña es un plan de formación y se guarda en este navegador.</p><p>Champions Meeting y League of Heroes: elige hipódromo, Season, Weather y condición del evento. Datos: alpha123/uma-tools (GPL-3.0) e insilications/UmaTools (GPL-3.0; origen GameTora). Aplicación independiente, no afiliada a UmaChecker ni a Cygames. Las imágenes se cargan por ID desde GameTora.</p></details>
+<script src="datos.js"></script><script src="logica.js"></script><script src="app.js"></script><script src="recursos/indice.js"></script><script src="visual.js"></script>
+</body></html>
