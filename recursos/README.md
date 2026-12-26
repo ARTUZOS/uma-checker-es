@@ -4,4 +4,4 @@ La aplicación puede cargar ilustraciones directamente desde el CDN de GameTora 
 
 Para imágenes locales, usa el ID exacto como nombre de archivo y genera `indice.js` con `python3 recursos/indexar.py`. No se asignan imágenes por nombre parcial ni por orden.
 
-La carga desde CDN requiere conexión a Internet. Consulta `../LEEME.md` para detalles y atribuciones.
+Las imágenes locales tienen prioridad y se usan antes de probar el CDN; si no hay archivo local o falla su carga, se intenta la imagen del CDN. Consulta `../LEEME.md` para detalles y atribuciones.

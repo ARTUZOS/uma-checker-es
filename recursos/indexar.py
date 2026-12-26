@@ -26,7 +26,7 @@ def main():
         }
     destino = ROOT / "indice.js"
     destino.write_text(
-        "const IMAGENES=" + json.dumps(indice, ensure_ascii=False, separators=(",", ":")) + ";\\n",
+        "const IMAGENES=" + json.dumps(indice, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8",
     )
     print("Índice generado:", {k: len(v) for k, v in indice.items()})
