@@ -1,7 +1,8 @@
 const DESC=[0,10,20,30,35,40];
 const HERED=i=>i[0]==='9';
 const listable=(i,s)=>s[3]>0&&(s[2]===1||s[2]===2)&&!s[0].endsWith('×');
-function cadena(S,i){const s=S[i];return [i,...Object.keys(S).filter(j=>{const t=S[j];return j!==i&&t[4]===s[4]&&t[5]>s[5]&&t[3]>0&&!/[×◎]$/.test(t[0])})]}
+const cadenas=new WeakMap();
+function cadena(S,i){let cache=cadenas.get(S);if(!cache)cadenas.set(S,cache=new Map());if(!cache.has(i)){const s=S[i];cache.set(i,[i,...Object.keys(S).filter(j=>{const t=S[j];return j!==i&&t[4]===s[4]&&t[5]>s[5]&&t[3]>0&&!/[×◎]$/.test(t[0])})])}return cache.get(i).slice()}
 // SP de un conjunto: cada habilidad de la cadena se cobra una sola vez, con su mejor pista
 function sp(S,sel,listo){const p={};for(const[i,h]of sel)for(const j of cadena(S,i))p[j]=Math.max(p[j]??0,h);
  return Object.entries(p).reduce((a,[j,h])=>a+Math.floor(S[j][3]*(100-DESC[h]-(listo?10:0))/100),0)}

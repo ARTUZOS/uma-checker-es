@@ -18,7 +18,7 @@ Las imágenes se solicitan al CDN público de GameTora usando los IDs de la base
 
 Las imágenes no están descargadas ni empaquetadas dentro del ZIP: se cargan desde GameTora cuando se abre la aplicación. Por eso necesitan Internet y pueden mostrar las iniciales si el CDN rechaza una solicitud o cambia una ruta. La disponibilidad pública de imágenes no implica autorización para redistribuir el arte; se conserva la atribución a GameTora y a los titulares correspondientes.
 
-Si se desean usar archivos locales propios o con autorización, se pueden colocar en `recursos/umas`, `recursos/skills` y `recursos/cartas` con el ID exacto como nombre y generar el índice mediante `python3 recursos/indexar.py`.
+Si se desean usar archivos locales propios o con autorización, se pueden colocar en `recursos/umas`, `recursos/skills` y `recursos/cartas` con el ID exacto como nombre y generar el índice mediante `python3 recursos/indexar.py`. La aplicación prueba primero la imagen local y, si no está disponible, recurre al CDN.
 
 ## Pruebas realizadas
 - `node pruebas/pruebas.js` — correcto: `Lógica y datos: OK`.

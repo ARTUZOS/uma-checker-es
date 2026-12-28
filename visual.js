@@ -9,7 +9,8 @@ const rutas={
 const imagen=(tipo,id,nombre,clase='')=>{
  const box=el('span');box.className=`recurso recurso-${tipo} ${clase}`.trim();box.title=nombre||'';
  const img=el('img');img.alt=nombre||'';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
- const urls=rutas[tipo]?.(String(id))||[];let intento=0;
+ const local=IMAGENES[tipo]?.[String(id)];
+ const urls=[...(local?[`recursos/${tipo}/${local}`]:[]),...(rutas[tipo]?.(String(id))||[])];let intento=0;
  const fallback=()=>{img.remove();box.classList.add('sin-imagen');box.textContent=iniciales(nombre)};
  img.onerror=()=>{intento++;if(intento<urls.length)img.src=urls[intento];else fallback()};
  if(urls.length)img.src=urls[0];else fallback();box.append(img);return box
